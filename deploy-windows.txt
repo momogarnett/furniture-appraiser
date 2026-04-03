@@ -1,0 +1,55 @@
+════════════════════════════════════════════════════════
+  FURNITURE APPRAISER — Windows Deploy Instructions
+════════════════════════════════════════════════════════
+
+Open Command Prompt or PowerShell in this project folder, then run
+these commands one at a time:
+
+STEP 1 — Install dependencies
+  npm install
+
+STEP 2 — Set up Git
+  git init
+  git add .
+  git commit -m "Initial commit: Furniture Appraiser"
+  git branch -M main
+
+STEP 4 — Create GitHub repo
+  1. Go to: https://github.com/new
+  2. Name: furniture-appraiser
+  3. Private
+  4. Do NOT check any 'Initialize' boxes
+  5. Click Create repository
+  6. Copy the repo URL (https://github.com/momogarnett/furniture-appraiser.git)
+
+  Then run:
+  git remote add origin https://github.com/momogarnett/furniture-appraiser.git
+  git push -u origin main
+
+STEP 5 — Deploy to Vercel
+  npx vercel@latest
+
+  When prompted:
+  • Set up and deploy? → Y
+  • Which scope? → Rachael's projects
+  • Link to existing? → N
+  • Project name? → furniture-appraiser (Enter)
+  • Directory? → ./ (Enter)
+
+STEP 6 — Add your Anthropic API key
+  1. Go to Vercel dashboard → furniture-appraiser → Settings → Environment Variables
+  2. Add: ANTHROPIC_API_KEY = sk-ant-your-key-here
+  3. Check Production + Preview + Development
+  4. Save → Redeploy
+
+STEP 7 — Connect GitHub for auto-deploy
+  Vercel dashboard → furniture-appraiser → Settings → Git
+  → Connect Git Repository → GitHub → furniture-appraiser
+  → Save
+
+  Every git push now auto-deploys. To update the app:
+    git add .
+    git commit -m "describe your change"
+    git push
+
+════════════════════════════════════════════════════════

@@ -1,0 +1,109 @@
+════════════════════════════════════════════════════════
+  FURNITURE APPRAISER — SETUP GUIDE
+  Powered by Claude claude-sonnet-4-6 (Anthropic AI)
+════════════════════════════════════════════════════════
+
+WHAT YOU'LL NEED
+────────────────
+1. An Anthropic API key (get one free at console.anthropic.com)
+2. Node.js installed on your computer (nodejs.org — download the LTS version)
+3. About 5 minutes
+
+────────────────────────────────────────────────────────
+OPTION A: RUN LOCALLY (on your computer + phone on same WiFi)
+────────────────────────────────────────────────────────
+
+Step 1 — Get your Anthropic API key
+  - Go to console.anthropic.com
+  - Sign in or create an account
+  - Go to "API Keys" and create a new key
+  - Copy it — you'll need it in Step 3
+
+Step 2 — Install dependencies
+  Open Terminal (Mac) or Command Prompt (Windows), navigate to this folder, and run:
+
+    npm install
+
+Step 3 — Add your API key
+  In this folder, create a file called .env.local (copy .env.example and rename it).
+  Open it in any text editor and replace the placeholder:
+
+    ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
+
+Step 4 — Start the app
+  In your terminal, run:
+
+    npm run dev
+
+  The app will start at: http://localhost:3000
+
+Step 5 — Use it on your phone (same WiFi)
+  Find your computer's local IP address:
+    Mac: System Settings > Wi-Fi > Details
+    Windows: ipconfig in Command Prompt, look for IPv4 Address
+
+  Then open your phone browser and go to:
+    http://[your-computer-ip]:3000
+  Example: http://192.168.1.45:3000
+
+
+────────────────────────────────────────────────────────
+OPTION B: DEPLOY TO VERCEL (access from anywhere, any device)
+────────────────────────────────────────────────────────
+
+This is the recommended option for permanent use. Free hosting.
+
+Step 1 — Create a Vercel account at vercel.com (free)
+
+Step 2 — Install Vercel CLI
+    npm install -g vercel
+
+Step 3 — Deploy
+  In this folder, run:
+    vercel
+
+  Follow the prompts. When asked about environment variables, add:
+    ANTHROPIC_API_KEY = your-key-here
+
+Step 4 — Your app is live!
+  Vercel gives you a URL like: https://furniture-appraiser-xyz.vercel.app
+  Bookmark it on your phone. It works on any device, anywhere.
+
+Step 5 — Adding your API key to an existing deployment
+  - Go to vercel.com > your project > Settings > Environment Variables
+  - Add: ANTHROPIC_API_KEY = your-key-here
+  - Redeploy from the Deployments tab
+
+
+────────────────────────────────────────────────────────
+TIPS FOR BEST RESULTS
+────────────────────────────────────────────────────────
+
+Photos:
+  - Full piece first, then close-ups of condition issues
+  - Good natural light — no harsh flash if possible
+  - Straight-on photos show proportions better
+  - For mirrors, photograph at an angle to see silvering issues
+
+Using it at an estate sale:
+  - Take the photo, enter the asking price, tap Appraise
+  - While it loads (20-40 sec), use the time to keep looking
+  - Check the Checklist tab first — it's your in-person guide
+  - The Negotiate tab has your numbers ready to go
+
+Cost per appraisal (approximate):
+  - claude-sonnet-4-6 with web search: ~$0.05-0.15 per appraisal
+  - Very affordable for daily use
+
+────────────────────────────────────────────────────────
+DISCORD BOT INTEGRATION (future)
+────────────────────────────────────────────────────────
+
+The appraisal logic lives in /pages/api/appraise.js
+The negotiation logic lives in /pages/api/negotiation.js
+
+Both files can be adapted directly into your Discord bot's
+command handlers. The core Claude API calls are self-contained
+and easy to port. When you're ready, that's where to start.
+
+════════════════════════════════════════════════════════
